@@ -1,0 +1,19 @@
+# dependencies and build output
+node_modules/
+dist/
+build/
+.gradle/
+.idea/
+*.iml
+local.properties
+
+# secrets (only the *.example files are committed)
+.env
+.env.*
+!.env.example
+
+# local data and artifacts
+.pglite-data/
+*.apk
+*.log
+.DS_Store

@@ -1,0 +1,45 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Install all dependencies",
+      "dependsOn": ["Install backend", "Install web"],
+      "dependsOrder": "sequence",
+      "problemMatcher": []
+    },
+    { "label": "Install backend", "type": "shell", "command": "npm install", "options": { "cwd": "${workspaceFolder}/backend" }, "problemMatcher": [] },
+    { "label": "Install web", "type": "shell", "command": "npm install", "options": { "cwd": "${workspaceFolder}/web" }, "problemMatcher": [] },
+
+    {
+      "label": "Backend: dev server",
+      "type": "shell", "command": "npm run dev",
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "isBackground": true, "problemMatcher": [],
+      "presentation": { "group": "servers", "panel": "dedicated" }
+    },
+    {
+      "label": "Web: dev server",
+      "type": "shell", "command": "npm run dev",
+      "options": { "cwd": "${workspaceFolder}/web" },
+      "isBackground": true, "problemMatcher": [],
+      "presentation": { "group": "servers", "panel": "dedicated" }
+    },
+    {
+      "label": "Start backend + web",
+      "dependsOn": ["Backend: dev server", "Web: dev server"],
+      "dependsOrder": "parallel",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+
+    { "label": "Backend: run tests", "type": "shell", "command": "npm test", "options": { "cwd": "${workspaceFolder}/backend" }, "group": "test", "problemMatcher": [] },
+    { "label": "Web: run tests", "type": "shell", "command": "npm test", "options": { "cwd": "${workspaceFolder}/web" }, "group": "test", "problemMatcher": [] },
+    {
+      "label": "Run all tests",
+      "dependsOn": ["Backend: run tests", "Web: run tests"],
+      "dependsOrder": "sequence",
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    }
+  ]
+}

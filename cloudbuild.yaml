@@ -1,0 +1,12 @@
+# Build the API image from the repo root (needs backend/ + database/).
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args:
+      - build
+      - -f
+      - docker/backend.Dockerfile
+      - -t
+      - gcr.io/$PROJECT_ID/readspace-api
+      - .
+images:
+  - gcr.io/$PROJECT_ID/readspace-api

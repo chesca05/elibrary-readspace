@@ -1,0 +1,3 @@
+-- Legacy sample insert. The live catalog is database/catalog.js (200 unique books),
+-- loaded by backend/src/db/seedCatalog.js during initDb().
+-- Do not run this file against a database that already has books; it has no duplicate guard.

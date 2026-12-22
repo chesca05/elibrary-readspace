@@ -1,0 +1,13 @@
+node_modules
+**/node_modules
+.git
+.idea
+android/.gradle
+android/app/build
+web/dist
+backend/.env
+web/.env
+*.apk
+.pglite-data
+docs
+agent-transcripts
