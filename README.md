@@ -1,61 +1,80 @@
-# ReadSpace – Android app
+# ReadSpace (E-Library AI)
 
-Kotlin + Jetpack Compose. It calls the **same backend** as the website (`/api/auth/*`, `/api/users/me`, `/api/books`).
+Integrated **web + Android digital library** with an embedded agentic AI assistant.
+IPT102 Final Practical Examination — Phases 1–3.
 
-**Status:** the code was written without access to the Android SDK, so it has **not been compiled or run on a device by its author**.
-What was checked: Kotlin syntax of all files, and the validation logic (compiled and run separately). You must build and test it in Android Studio.
+Both clients use **one Express API and one PostgreSQL database**. Brand: ReadSpace.
 
-## 1. What you need
-- A recent **Android Studio** (it bundles the JDK 17 this project uses).
-- The backend running on your computer (see the main README): `cd backend && npm run dev`.
-
-## 2. Open and build
-1. Android Studio → **Open** → choose the `android` folder (not the repository root).
-2. Wait for **Gradle sync** (first time downloads a lot; needs internet). If it asks to install **Android SDK Platform 36**, accept.
-   - If SDK 36 cannot be installed: in `app/build.gradle.kts` change `compileSdk` and `targetSdk` from `36` to `35`.
-3. If Studio offers to upgrade the Android Gradle Plugin, you may **decline** (the project is pinned to AGP 8.13.2 / Kotlin 2.2.21 / Compose BOM 2025.08.00 on purpose).
-
-## 3. Tell the app where the backend is
-Edit `android/gradle.properties`:
-
-| Where the app runs | `apiBaseUrl` |
+## Status
+| Part | Status |
 |---|---|
-| Android **emulator** (default) | `http://10.0.2.2:8080/` |
-| **Real phone** on the same Wi-Fi as your computer | `http://<your computer's IP>:8080/` e.g. `http://192.168.1.10:8080/` |
-| Deployed backend | `https://your-backend-address/` |
+| Backend API + schema + 200-book catalog | Implemented (automated tests) |
+| Web app (auth, catalog, library, admin, AI) | Implemented (automated tests) |
+| Android app | Source complete; **build APK in Android Studio** |
+| Agentic AI (catalog tools + confirm-save) | Implemented; LLM keys optional |
+| Download limits (guest 5 / user 10) | Backend-enforced |
+| Docker + GitHub Actions | Config present |
+| Cloud website | Needs your hosting account — not claimed until you deploy |
 
-The address **must end with `/`**. After changing it, rebuild the app (it is built into the app).
-Real phone: the computer's firewall must allow port 8080, and `CORS_ORIGINS` is not needed for the app (only browsers use it).
+## Folder structure
+```
+elibrary-ai/
+├── backend/         Express REST API
+├── web/             React + Vite
+├── android/         Kotlin + Compose
+├── database/        schema.sql + catalog.js (200 books)
+├── docker/          Dockerfiles
+├── docs/            Phase 2/3 docs and 5-slide HTML decks
+└── .github/workflows/ci.yml
+```
 
-## 4. Run and create the APK
-- **Run:** pick an emulator or a USB-connected phone (USB debugging on) and press ▶.
-- **APK for submission:** menu **Build → Build Bundle(s) / APK(s) → Build APK(s)**. Studio shows a "locate" link; the file is
-  `android/app/build/outputs/apk/debug/app-debug.apk`.
-- Install on a phone by copying the APK over and opening it (allow "install unknown apps"), or `adb install app-debug.apk`.
-- The debug APK allows plain `http://` so it works with a local backend. A release build requires `https://`.
+## Quick start (Node.js 22+)
+```bash
+cd backend
+npm install
+copy .env.example .env
+# set JWT_SECRET (32+ characters)
+npm run dev
 
-## 5. Screens
-Splash → Welcome (Sign In / Create Account / Continue as Guest) → Register / Login → Dashboard with bottom navigation
-(Home, Explore, My Library, Assistant, Profile) and a ⋮ menu (Logout, or Exit Guest Mode for guests). The Assistant talks to `/api/ai/chat` on the shared backend.
+cd web
+npm install
+copy .env.example .env
+npm run dev
+```
 
-## 6. Test it on your device (do this and note the real results)
-1. Register with a new email → "Account created" appears on the Login screen.
-2. Register the same email again → "already exists" error.
-3. Sign in with a wrong password → "Invalid email or password."
-4. Sign in correctly → dashboard says "Welcome back, <your name>".
-5. Close and reopen the app → still signed in. ⋮ → Logout → back to Welcome.
-6. Continue as Guest → "Guest Mode" badge, no Logout; Profile shows the guest message; Explore shows books.
-7. Turn the backend off → sign in → "Cannot reach the server…" (no crash). Explore → error with "Try again".
-8. Sign in on the website and the app with the same account (proves one shared backend).
+Empty `DATABASE_URL` uses embedded PGlite (data is lost on restart). For PostgreSQL, set `DATABASE_URL` and run `npm run db:init`.
 
-## 7. If something fails
-| Problem | Try |
+**Tests**
+```bash
+cd backend && npm test
+cd web && npm test
+```
+
+**Android:** `android/README.md`.  
+**Docker:** `docker compose up --build` after setting `JWT_SECRET` (and optionally `POSTGRES_PASSWORD`).  
+**Firebase (website) + Cloud Run (API):** `docs/DEPLOY_FIREBASE.md`.  
+**Slides:** `docs/slides/phase2.html` and `phase3.html` (exactly five slides each; open in a browser or PowerPoint).
+
+## Environment (`backend/.env`)
+Never commit real `.env` files.
+
+| Name | Purpose |
 |---|---|
-| Gradle sync error about JDK | File → Settings → Build Tools → Gradle → Gradle JDK = 17 |
-| "Cannot reach the server" | Is the backend running? Right `apiBaseUrl`? Phone: same Wi-Fi, firewall? |
-| Build errors you cannot fix | Send me the exact message from the **Build** tab and I will fix it |
-| Sync keeps failing | Plan B: create a new *Empty Activity (Compose)* project named E-Library AI with package `com.elibraryai.app`, then copy the `app/src/main/java/...` and `res/` files in and add the dependencies from `app/build.gradle.kts` |
+| `JWT_SECRET` | Required, 32+ characters |
+| `DATABASE_URL` | PostgreSQL; empty = PGlite |
+| `CORS_ORIGINS` | Web origins |
+| `ADMIN_EMAIL` / `ADMIN_PASSWORD` | Optional admin bootstrap |
+| `GROQ_API_KEY` / `OPENAI_API_KEY` | Optional LLM; otherwise catalog heuristic agent |
+| `GUEST_DOWNLOAD_LIMIT` / `USER_DOWNLOAD_LIMIT` | Defaults 5 and 10 |
 
-## 8. Security notes
-The login token is stored in the app's private storage (DataStore). Passwords are never stored on the phone.
-Logout also deletes the server-side session. This has not been security-tested.
+Web: `VITE_API_URL`. Android: `apiBaseUrl` in `android/gradle.properties`.
+
+## API (shared)
+Auth: `POST /api/auth/register|login|guest|logout` · `GET /api/users/me`  
+Catalog: `GET /api/books`, `GET /api/books/:id`  
+Library: `GET/POST /api/library`, `PATCH/DELETE /api/library/:bookId`  
+Downloads: `GET /api/downloads/status`, `POST /api/downloads/:bookId`  
+Admin: `/api/admin/stats`, `/api/admin/books`  
+AI: `POST /api/ai/chat`, `POST /api/ai/actions/:id/confirm`
+
+Legal full-text links are **Project Gutenberg ebook pages** for public-domain titles only.

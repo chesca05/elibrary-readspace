@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>ReadSpace — Phase 2 (5 slides)</title>
+  <style>
+    @page { size: landscape; margin: 0; }
+    body { font-family: Georgia, serif; background: #F7F0E4; color: #49352A; margin: 0; }
+    .slide { width: 100vw; height: 100vh; box-sizing: border-box; padding: 8vh 8vw; page-break-after: always; }
+    h1 { font-size: 2.2rem; margin: 0 0 1rem; }
+    .eyebrow { letter-spacing: .12em; text-transform: uppercase; color: #C15F3C; font-size: .8rem; }
+    ul { font-size: 1.25rem; line-height: 1.5; }
+    .note { color: #7A6553; font-size: 1rem; }
+  </style>
+</head>
+<body>
+<section class="slide">
+  <p class="eyebrow">Slide 1 · Development Progress</p>
+  <h1>ReadSpace Phase 2</h1>
+  <ul>
+    <li><strong>Done:</strong> 200-book shared catalog, search/filter, book details, admin CRUD, My Library, catalog-tool AI, download tracking APIs.</li>
+    <li><strong>Preserved:</strong> Phase 1 auth, Guest Mode, ReadSpace branding.</li>
+    <li><strong>Pending into Phase 3:</strong> live download limits demo, APK build, Docker/CI polish, cloud deploy.</li>
+  </ul>
+</section>
+<section class="slide">
+  <p class="eyebrow">Slide 2 · Android Application</p>
+  <h1>Mobile screens on the shared API</h1>
+  <ul>
+    <li>Register, login, logout, Guest Mode (same tokens as the website).</li>
+    <li>Explore: catalog, search, category chips, details, legal download, save.</li>
+    <li>My Library, Assistant tab (catalog chat + confirm save), remaining downloads on Profile.</li>
+    <li>Build APK in Android Studio (`android/` folder). Point `apiBaseUrl` at the backend.</li>
+  </ul>
+</section>
+<section class="slide">
+  <p class="eyebrow">Slide 3 · Web Application</p>
+  <h1>Website, catalog, and admin</h1>
+  <ul>
+    <li>Responsive dashboard: Home, Explore, My Library, Assistant, Profile.</li>
+    <li>Book details modal: metadata, license, legal download, save/favorite.</li>
+    <li>Admin dashboard (admins only): stats, add/edit/delete books, top downloads.</li>
+    <li>Embedded assistant uses `/api/ai/chat`, not canned replies.</li>
+  </ul>
+</section>
+<section class="slide">
+  <p class="eyebrow">Slide 4 · Backend and AI</p>
+  <h1>One database, real tools</h1>
+  <ul>
+    <li>PostgreSQL: users, books, user_library, downloads, ai_pending_actions, sessions.</li>
+    <li>Tools: search_books, get_book_details, compare_books, recommend_books, propose_save.</li>
+    <li>Save requires a second request (`/api/ai/actions/:id/confirm`).</li>
+    <li>Optional Groq/OpenAI keys; otherwise the heuristic agent still queries SQL.</li>
+  </ul>
+</section>
+<section class="slide">
+  <p class="eyebrow">Slide 5 · Testing and plan</p>
+  <h1>Evidence and remaining work</h1>
+  <ul>
+    <li>Backend and web automated tests cover auth, catalog, library, admin, AI, download limits.</li>
+    <li>GitHub: continue the existing repo; CI workflow added in Phase 3.</li>
+    <li>Phase 3: APK, Docker/Actions, cloud URL, live demo of limits and AI confirm.</li>
+  </ul>
+  <p class="note">Print this file to PDF or open it in PowerPoint (File → Open).</p>
+</section>
+</body>
+</html>

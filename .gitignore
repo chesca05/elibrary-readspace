@@ -14,6 +14,7 @@ local.properties
 
 # local data and artifacts
 .pglite-data/
+.firebase/
 *.apk
 *.log
 .DS_Store

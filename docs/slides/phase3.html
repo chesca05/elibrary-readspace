@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>ReadSpace — Phase 3 (5 slides)</title>
+  <style>
+    @page { size: landscape; margin: 0; }
+    body { font-family: Georgia, serif; background: #F7F0E4; color: #49352A; margin: 0; }
+    .slide { width: 100vw; height: 100vh; box-sizing: border-box; padding: 8vh 8vw; page-break-after: always; }
+    h1 { font-size: 2.2rem; margin: 0 0 1rem; }
+    .eyebrow { letter-spacing: .12em; text-transform: uppercase; color: #C15F3C; font-size: .8rem; }
+    ul { font-size: 1.25rem; line-height: 1.5; }
+    .note { color: #7A6553; font-size: 1rem; }
+  </style>
+</head>
+<body>
+<section class="slide">
+  <p class="eyebrow">Slide 1 · Final Project Overview</p>
+  <h1>ReadSpace — integrated digital library</h1>
+  <ul>
+    <li>Web + Android + one REST API + one PostgreSQL catalog of 200 unique books.</li>
+    <li>Guest Mode (5 downloads/session) and registered accounts (10 downloads/account).</li>
+    <li>Embedded agentic AI, My Library, favorites, admin, legal Gutenberg downloads.</li>
+  </ul>
+</section>
+<section class="slide">
+  <p class="eyebrow">Slide 2 · Android demonstration</p>
+  <h1>Installable app on the shared backend</h1>
+  <ul>
+    <li>Auth, Guest Mode, Explore, details, Assistant, My Library, remaining downloads.</li>
+    <li>Downloads open the official Project Gutenberg page in the browser.</li>
+    <li>APK built 2026-12-22: <code>app-debug.apk</code> version 3.0.0. Point <code>apiBaseUrl</code> at the backend.</li>
+  </ul>
+</section>
+<section class="slide">
+  <p class="eyebrow">Slide 3 · Website demonstration</p>
+  <h1>Catalog, assistant, admin</h1>
+  <ul>
+    <li>Search/filter 200 titles; details; legal download with remaining count.</li>
+    <li>AI: recommend, compare, details, confirm save to My Library.</li>
+    <li>Admin: book management and download analytics (`is_admin` only).</li>
+    <li>Cloud URL: not live yet. Firebase project id <code>elibrary-73e50</code>.</li>
+  </ul>
+</section>
+<section class="slide">
+  <p class="eyebrow">Slide 4 · Integration and security</p>
+  <h1>Architecture, AI tools, DevOps</h1>
+  <ul>
+    <li>JWT + session table, bcrypt, helmet, CORS, rate limits, parameterized SQL.</li>
+    <li>Download limits enforced in the API, not only the UI.</li>
+    <li>AI tools hit the catalog; pending actions expire; guests cannot save.</li>
+    <li>Docker Compose (Postgres + API + nginx web) and GitHub Actions CI.</li>
+  </ul>
+</section>
+<section class="slide">
+  <p class="eyebrow">Slide 5 · Testing, results, conclusion</p>
+  <h1>What we can demonstrate live</h1>
+  <ul>
+    <li>Automated tests on 2026-12-22: backend 17/17, web 13/13.</li>
+    <li>Accomplished: shared catalog, agentic assistant, backend limits, admin, Docker/CI, debug APK.</li>
+    <li>Still needed from you: cloud deploy, GitHub remote, Android install check, optional LLM key.</li>
+    <li>Never commit `.env`.</li>
+  </ul>
+  <p class="note">Open docs/ReadSpace-Phase3.pptx for the PowerPoint version.</p>
+</section>
+</body>
+</html>
